@@ -1,0 +1,10 @@
+{% extends "index.html" %}
+{% block body %}
+<form method="post" class="card card-body shadow-sm mx-auto" style="max-width:450px">
+    <h3>My Profile</h3>
+    <p class="text-muted">{{ u.email }} ({{ u.role }})</p>
+    <input class="form-control mb-2" name="name" value="{{ u.name }}" required>
+    <input class="form-control mb-3" name="phone" value="{{ u.phone }}" pattern="[0-9]{10}" required>
+    <button class="btn btn-primary">Update</button>
+</form>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "index.html" %}
+{% block body %}
+<h3>Events</h3>
+<form class="row g-2 mb-3">
+    <div class="col-md-6"><input class="form-control" name="q" value="{{ q }}" placeholder="Search title"></div>
+    <div class="col-md-4"><select class="form-select" name="status">
+            <option value="">All statuses</option>
+            {% for s in ['Pending','Quoted','Approved','Rejected'] %}<option {{ 'selected' if s==status }}>{{ s }}
+            </option>{% endfor %}
+        </select></div>
+    <div class="col-md-2"><button class="btn btn-primary w-100">Filter</button></div>
+</form>
+<div class="table-responsive">
+    <table class="table table-hover bg-white">
+        <tr>
+            <th>Title</th>
+            <th>Guest</th>
+            <th>Type</th>
+            <th>Date</th>
+            <th>Venue</th>
+            <th>People</th>
+            <th>Status</th>
+            <th>Final cost</th>{% if session.role == 'guest' %}<th>Actions</th>{% endif %}
+        </tr>
+        {% for e in rows %}
+        <tr>
+            <td>{{ e.title }}</td>
+            <td>{{ e.guest }}</td>
+            <td>{{ e.type }}</td>
+            <td>{{ e.date }}</td>
+            <td>{{ e.venue }}</td>
+            <td>{{ e.people }}</td>
+            <td><span class="badge bg-secondary">{{ e.status }}</span></td>
+            <td>{{ '₹%.2f' % e.final_cost if e.final_cost is not none else '-' }}</td>
+            {% if session.role == 'guest' %}<td class="d-flex gap-1">
+                <a class="btn btn-sm btn-warning" href="/add_event/{{ e.id }}">Edit</a>
+                <form method="post" action="/event/{{ e.id }}/delete" onsubmit="return confirm('Delete this event?')">
+                    <button class="btn btn-sm btn-danger">Delete</button></form>
+                {% if e.status == 'Quoted' %}<form method="post"><input type="hidden" name="final_cost"
+                        value="{{ e.final_cost }}">
+                    <button class="btn btn-sm btn-success" formaction="/event/{{ e.id }}/approve">Approve</button>
+                    <button class="btn btn-sm btn-outline-danger" formaction="/event/{{ e.id }}/reject">Reject</button>
+                </form>{% endif %}
+            </td>{% endif %}
+        </tr>
+        {% else %}<tr>
+            <td colspan="9">No events found.</td>
+        </tr>{% endfor %}
+    </table>
+</div>
+<ul class="pagination">{% for n in range(1, pages + 1) %}<li class="page-item {{ 'active' if n == page }}"><a
+            class="page-link" href="{{ url_for('view_event', q=q, status=status, page=n) }}">{{ n }}</a></li>{% endfor
+    %}</ul>
+{% endblock %}

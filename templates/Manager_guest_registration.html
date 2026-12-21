@@ -1,0 +1,16 @@
+{% extends "index.html" %}
+{% block body %}
+<form method="post" class="card card-body shadow-sm mx-auto" style="max-width:450px">
+    <h3>Register</h3>
+    <select class="form-select mb-2" name="role">
+        <option value="guest">Guest</option>
+        <option value="manager">Manager</option>
+    </select>
+    <input class="form-control mb-2" name="name" placeholder="Full name" required>
+    <input class="form-control mb-2" type="email" name="email" placeholder="Email" required>
+    <input class="form-control mb-2" name="phone" placeholder="Phone" pattern="[0-9]{10}" required>
+    <input class="form-control mb-2" type="password" name="password" placeholder="Password" minlength="6" required>
+    <input class="form-control mb-3" type="password" name="code" placeholder="Manager code (managers only)">
+    <button class="btn btn-primary">Register</button>
+</form>
+{% endblock %}

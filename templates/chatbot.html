@@ -1,0 +1,13 @@
+{% extends "index.html" %}
+{% block body %}
+<div class="card card-body shadow-sm mx-auto" style="max-width:550px">
+    <h3>Chatbot</h3>
+    <form method="post" class="input-group mb-3">
+        <select class="form-select" name="question">{% for key, text in questions.items() %}<option value="{{ key }}"
+                {{ 'selected' if key==choice }}>{{ text }}</option>{% endfor %}</select>
+        <button class="btn btn-primary">Ask</button>
+    </form>
+    {% if choice %}<ul class="list-group">{% for a in answers %}<li class="list-group-item">{{ a }}</li>{% else %}<li
+            class="list-group-item">No data found.</li>{% endfor %}</ul>{% endif %}
+</div>
+{% endblock %}
