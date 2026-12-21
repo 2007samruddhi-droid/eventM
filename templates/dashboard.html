@@ -1,35 +1,32 @@
 {% extends "index.html" %}
-{% block body %}
-<h3>Welcome, {{ session.name }}</h3>
-<div class="row g-3">
-    <div class="col-md-6">
-        <div class="card card-body shadow-sm">
-            <h5>Events by status</h5><canvas id="status"></canvas>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="card card-body shadow-sm">
-            <h5>Events by type</h5><canvas id="types"></canvas>
-        </div>
-    </div>
+{% block content %}
+<h2 class="h4">{{ 'Class analytics' if g.user['role'] == 'teacher' else 'My performance' }}</h2>
+{% if not count %}
+<div class="alert alert-info">No marks available yet.</div>
+{% else %}
+<div class="row g-4">
     <div class="col-12">
-        <div class="card card-body shadow-sm">
-            <h5>Budget vs cost</h5><canvas id="money"></canvas>
-        </div>
+        <div class="card card-body"><canvas id="subjectChart"></canvas></div>
+    </div>
+    <div class="col-md-6">
+        <div class="card card-body"><canvas id="gradeChart"></canvas></div>
+    </div>
+    <div class="col-md-6">
+        <div class="card card-body"><canvas id="semChart"></canvas></div>
     </div>
 </div>
-{% endblock %}
-{% block js %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
-    const draw = (id, type, labels, datasets) =>
-        new Chart(document.getElementById(id), { type, data: { labels, datasets } });
-    const status = {{ status| tojson }}, types = {{ types | tojson }};
-    draw("status", "doughnut", Object.keys(status), [{ data: Object.values(status) }]);
-    draw("types", "bar", Object.keys(types), [{ label: "Events", data: Object.values(types) }]);
-    draw("money", "bar", {{ names| tojson }}, [
-        { label: "Budget", data: {{ budgets| tojson }}},
-        { label: "Cost", data: {{ totals| tojson }}}
-    ]);
+    function draw(id, type, labels, data, label) {
+        new Chart(document.getElementById(id), {
+            type: type,
+            data: { labels: labels, datasets: [{ label: label, data: data }] },
+            options: type === "pie" ? {} : { scales: { y: { beginAtZero: true } } }
+        });
+    }
+    draw("subjectChart", "bar", {{ subjects| tojson }}, {{ subject_avg| tojson }}, "Average marks by subject");
+    draw("gradeChart", "pie", {{ grades| tojson }}, {{ grade_count| tojson }}, "Results by grade");
+    draw("semChart", "line", {{ semesters| tojson }}, {{ sem_avg| tojson }}, "Average by semester");
 </script>
+{% endif %}
 {% endblock %}

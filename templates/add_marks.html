@@ -1,0 +1,26 @@
+{% extends "index.html" %}
+{% block content %}
+<div class="card mx-auto col-md-7">
+    <div class="card-body">
+        <h2 class="h4">Add or update marks</h2>
+        <form method="post">
+            <label class="form-label">Student</label>
+            <select class="form-select mb-3" name="student_id" required>
+                <option value="">Select a student</option>
+                {% for s in students %}
+                <option value="{{ s['id'] }}">{{ s['reg_no'] }} - {{ s['name'] }}</option>
+                {% endfor %}
+            </select>
+            <label class="form-label">Semester</label>
+            <select class="form-select mb-3" name="semester">
+                {% for n in range(1, 7) %}<option>{{ n }}</option>{% endfor %}
+            </select>
+            {% for subject in subjects %}
+            <label class="form-label">{{ subject }} (out of 100)</label>
+            <input class="form-control mb-3" type="number" name="m{{ loop.index }}" min="0" max="100" required>
+            {% endfor %}
+            <button class="btn btn-primary">Save marks</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

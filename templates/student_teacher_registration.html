@@ -1,0 +1,22 @@
+{% extends "index.html" %}
+{% block content %}
+<div class="card mx-auto col-md-6">
+    <div class="card-body">
+        <h2 class="h4">Register</h2>
+        <form method="post">
+            <select class="form-select mb-3" name="role" required>
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+            </select>
+            <input class="form-control mb-3" name="name" placeholder="Full name" minlength="3" required>
+            <input class="form-control mb-3" type="email" name="email" placeholder="Email" required>
+            <input class="form-control mb-3" name="phone" placeholder="10-digit phone" pattern="[0-9]{10}" required>
+            <input class="form-control mb-3" name="reg_no" placeholder="Register number (students only)">
+            <input class="form-control mb-3" name="teacher_code" placeholder="Teacher code (teachers only)">
+            <input class="form-control mb-3" type="password" name="password" placeholder="Password" minlength="6"
+                required>
+            <button class="btn btn-primary w-100">Register</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
