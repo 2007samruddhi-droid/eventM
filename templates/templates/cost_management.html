@@ -1,0 +1,57 @@
+{% extends "index.html" %}
+{% block body %}
+<div class="row g-3">
+    <form method="post" class="col-md-6">
+        <div class="card card-body shadow-sm">
+            <h5>Price list item</h5><input type="hidden" name="id" value="{{ p.id }}">
+            <input class="form-control mb-2" name="item" value="{{ p.item }}" placeholder="Item" required>
+            <input class="form-control mb-2" type="number" step="0.01" min="0" name="price" value="{{ p.price }}"
+                placeholder="Price" required>
+            <button class="btn btn-primary" name="action" value="price_save">Save price</button>
+        </div>
+    </form>
+    <form method="post" class="col-md-6">
+        <div class="card card-body shadow-sm">
+            <h5>Event cost</h5><input type="hidden" name="id" value="{{ c.id }}">
+            <select class="form-select mb-2" name="event_id">{% for e in events %}<option value="{{ e.id }}"
+                    {{ 'selected' if c and c.event_id==e.id }}>{{ e.title }}</option>{% endfor %}</select>
+            <input class="form-control mb-2" name="item" list="items" value="{{ c.item }}" placeholder="Item" required>
+            <datalist id="items">{% for x in prices %}<option value="{{ x.item }}">{% endfor %}</datalist>
+            <input class="form-control mb-2" type="number" step="0.01" min="0" name="price" value="{{ c.price }}"
+                placeholder="Unit price (blank = list price)">
+            <input class="form-control mb-2" type="number" min="1" name="qty" value="{{ c.qty or 1 }}" required>
+            <button class="btn btn-success" name="action" value="cost_save">Save cost</button>
+        </div>
+    </form>
+</div>
+
+{% macro remove(kind, id) %}<form method="post" class="d-inline"><input type="hidden" name="id" value="{{ id }}"><button
+        class="btn btn-sm btn-danger" name="action" value="{{ kind }}">Delete</button></form>{% endmacro %}
+
+<h5 class="mt-4">Price list</h5>
+<table class="table bg-white">{% for x in prices %}<tr>
+        <td>{{ x.item }}</td>
+        <td>₹{{ x.price }}</td>
+        <td><a class="btn btn-sm btn-warning" href="?price={{ x.id }}">Edit</a> {{ remove('price_delete', x.id) }}</td>
+    </tr>{% endfor %}</table>
+
+<h5>Event costs</h5>
+<table class="table bg-white">{% for x in costs %}<tr>
+        <td>{{ x.title }}</td>
+        <td>{{ x.item }}</td>
+        <td>{{ x.qty }} × ₹{{ x.price }}</td>
+        <td><a class="btn btn-sm btn-warning" href="?cost={{ x.id }}">Edit</a> {{ remove('cost_delete', x.id) }}</td>
+    </tr>{% endfor %}</table>
+
+<h5>Send final cost for approval</h5>
+<table class="table bg-white">{% for e in events %}<tr>
+        <td>{{ e.title }}</td>
+        <td>₹{{ e.total }}</td>
+        <td>{{ e.status }}</td>
+        <td>
+            <form method="post"><input type="hidden" name="id" value="{{ e.id }}"><button class="btn btn-sm btn-primary"
+                    name="action" value="quote" {{ 'disabled' if not e.total or e.status !='Pending' }}>Send
+                    quote</button></form>
+        </td>
+    </tr>{% endfor %}</table>
+{% endblock %}

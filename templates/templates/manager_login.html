@@ -1,0 +1,9 @@
+{% extends "index.html" %}
+{% block body %}
+<form method="post" class="card card-body shadow-sm mx-auto border-dark" style="max-width:400px">
+    <h3>Manager Login</h3>
+    <input class="form-control mb-2" type="email" name="email" placeholder="Email" required>
+    <input class="form-control mb-3" type="password" name="password" placeholder="Password" required>
+    <button class="btn btn-dark">Login</button>
+</form>
+{% endblock %}
